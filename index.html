@@ -1,0 +1,634 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>IronCore Fitness Studio | Anna Nagar, Chennai</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=Montserrat:wght@400;600;700;800&family=Material+Symbols+Outlined&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #0e0e0e; --bg-2: #131313; --nav: #1c1b1b; --surface: #201f1f; --surface-2: #2a2a2a;
+      --border: #5a4136; --text: #e5e2e1; --muted: #e2bfb0; --accent: #ff6b00; --error: #ffb4ab;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; scroll-padding-top: 80px; }
+    body { background: var(--bg-2); color: var(--text); font-family: 'Inter', system-ui, sans-serif; line-height: 1.5; -webkit-font-smoothing: antialiased; }
+    img, iframe { max-width: 100%; display: block; }
+    a { color: inherit; text-decoration: none; }
+    button { font: inherit; }
+
+    .section { padding: 56px 24px; }
+    .section-dark { background: var(--bg); }
+    .container { max-width: 1280px; margin: 0 auto; }
+    .narrow { max-width: 672px; }
+
+    .eyebrow { color: var(--accent); font-size: 12px; font-weight: 600; letter-spacing: 1.2px; text-transform: uppercase; margin-bottom: 10px; }
+    h1, h2, h3 { font-family: 'Montserrat', sans-serif; text-transform: uppercase; }
+    h1 { font-size: clamp(36px, 6vw, 56px); font-weight: 800; letter-spacing: -1.1px; line-height: 1.15; }
+    h2 { font-size: clamp(26px, 4vw, 36px); font-weight: 700; letter-spacing: -0.36px; line-height: 1.22; }
+    h3 { font-size: 20px; font-weight: 600; line-height: 1.4; }
+    .lead { color: var(--muted); font-size: 16px; }
+
+    .btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; padding: 16px 28px; border-radius: 8px; font-size: 14px; font-weight: 600; letter-spacing: 0.7px; text-transform: uppercase; cursor: pointer; border: 1px solid transparent; transition: transform .15s ease, background .2s ease; white-space: nowrap; }
+    .btn:hover { transform: translateY(-1px); }
+    .btn-primary { background: var(--accent); color: var(--text); }
+    .btn-outline { border-color: var(--text); color: var(--text); background: transparent; }
+    .btn-block { width: 100%; padding: 12px; }
+    .btn-sm { padding: 10px 18px; font-size: 12px; }
+
+    .card { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; overflow: hidden; }
+    .glass { background: rgba(32, 31, 31, 0.8); backdrop-filter: blur(4px); border: 1px solid var(--border); border-radius: 12px; }
+    .pill { display: inline-flex; align-items: center; gap: 8px; background: var(--surface); border: 1px solid var(--border); border-radius: 9999px; padding: 7px 13px; font-size: 12px; font-weight: 600; letter-spacing: 0.6px; text-transform: uppercase; color: var(--muted); }
+    .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--accent); }
+    .icon { font-family: 'Material Symbols Outlined'; font-size: 24px; color: var(--accent); line-height: 1; }
+    .check { color: var(--accent); font-size: 16px; }
+
+    /* Photo slots: every box always has a photo or the dark panel behind it */
+    .ph { position: relative; overflow: hidden; background: linear-gradient(200deg, #2a2a2a, #111); }
+    .ph img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+
+    /* Sticky navigation */
+    .nav { position: sticky; top: 0; z-index: 50; background: var(--nav); border-bottom: 1px solid var(--border); }
+    .nav-inner { max-width: 1280px; margin: 0 auto; display: flex; align-items: center; justify-content: space-between; padding: 12px 32px; }
+    .brand { display: flex; align-items: center; gap: 12px; }
+    .logo { width: 40px; height: 40px; border-radius: 8px; border: 1px solid var(--border); background: var(--accent); display: flex; align-items: center; justify-content: center; font-family: 'Montserrat'; font-weight: 800; color: var(--text); }
+    .brand-name { font-family: 'Montserrat'; font-weight: 800; font-size: 16px; letter-spacing: -0.2px; text-transform: uppercase; line-height: 1.1; }
+    .brand-sub { color: var(--accent); font-size: 11px; font-weight: 600; letter-spacing: 1px; text-transform: uppercase; }
+    .nav-links { display: flex; gap: 26px; align-items: center; }
+    .nav-links a { font-size: 13px; font-weight: 600; letter-spacing: 0.7px; text-transform: uppercase; color: var(--muted); }
+    .nav-links a:hover { color: var(--accent); }
+    .menu-toggle { display: none; background: none; border: none; color: var(--text); cursor: pointer; }
+    .mobile-menu { display: none; flex-direction: column; gap: 6px; padding: 12px 24px 20px; border-top: 1px solid var(--border); }
+    .mobile-menu a { padding: 10px 0; font-weight: 600; font-size: 14px; letter-spacing: 0.7px; text-transform: uppercase; color: var(--muted); }
+    .mobile-menu.open { display: flex; }
+
+    /* 2. Hero */
+    .hero { position: relative; overflow: hidden; min-height: 704px; display: flex; align-items: center; background: var(--bg); }
+    .hero > .ph { position: absolute; inset: 0; border-radius: 0; }
+    .hero-overlay { position: absolute; inset: 0; background: linear-gradient(90deg, rgba(14,14,14,1) 0%, rgba(14,14,14,.85) 45%, rgba(14,14,14,.4) 100%); }
+    .hero-inner { position: relative; padding: 56px 32px; max-width: 1280px; margin: 0 auto; width: 100%; }
+    .hero-copy { max-width: 768px; display: flex; flex-direction: column; gap: 24px; }
+    .hero h1 .accent { color: var(--accent); display: block; }
+    .hero p { color: var(--muted); font-size: 18px; max-width: 672px; }
+    .hero-ctas { display: flex; flex-wrap: wrap; gap: 16px; padding-top: 8px; }
+    .stats { margin-top: 48px; border-top: 1px solid rgba(90,65,54,.6); padding-top: 33px; display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
+    .stat { padding: 21px; }
+    .stat-num { font-family: 'Montserrat'; font-weight: 700; font-size: 36px; color: var(--accent); letter-spacing: -.36px; }
+    .stat-label { font-size: 12px; font-weight: 600; letter-spacing: .6px; text-transform: uppercase; color: var(--muted); margin-top: 4px; }
+
+    /* 3. About */
+    .about-grid { display: grid; grid-template-columns: repeat(12, 1fr); gap: 24px; align-items: center; }
+    .about-media { grid-column: 1 / span 6; position: relative; height: 480px; }
+    .about-media > .ph { height: 100%; }
+    .about-badge { position: absolute; left: 16px; right: 16px; bottom: 16px; display: flex; align-items: center; justify-content: space-between; padding: 17px; background: rgba(14,14,14,.9); }
+    .about-badge strong { font-family: 'Montserrat'; font-size: 20px; font-weight: 600; display: block; }
+    .about-badge span { font-size: 14px; color: var(--muted); }
+    .about-copy { grid-column: 7 / span 6; display: flex; flex-direction: column; gap: 12px; }
+    .about-copy p.lead { margin-top: 6px; }
+    .features { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px 16px; margin-top: 14px; }
+    .feature { display: flex; gap: 10px; align-items: flex-start; font-size: 14px; }
+    .feature .check { margin-top: 2px; }
+
+    /* 4. Trainers */
+    .trainers { display: grid; grid-template-columns: repeat(5, 1fr); gap: 24px; margin-top: 40px; }
+    .trainer { display: flex; flex-direction: column; }
+    .trainer-img { position: relative; height: 256px; background: var(--surface-2); }
+    .trainer-img > .ph { height: 100%; border-radius: 0; }
+    .exp { position: absolute; top: 12px; right: 12px; z-index: 2; background: var(--accent); color: var(--text); padding: 4px 10px; border-radius: 9999px; font-size: 12px; font-weight: 600; letter-spacing: .6px; }
+    .trainer-body { padding: 20px; display: flex; flex-direction: column; gap: 6px; flex: 1; }
+    .role { color: var(--accent); font-size: 12px; font-weight: 600; letter-spacing: .6px; text-transform: uppercase; }
+    .speciality { color: var(--muted); font-size: 14px; margin-top: 8px; }
+
+    /* 5. Facilities */
+    .facilities-head { display: flex; justify-content: space-between; align-items: flex-end; flex-wrap: wrap; gap: 24px; margin-bottom: 40px; }
+    .facility-tags { display: flex; flex-wrap: wrap; gap: 10px; }
+    .facilities { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
+    .facility > .ph { height: 192px; border-radius: 0; }
+    .facility-body { padding: 20px; display: flex; flex-direction: column; gap: 8px; }
+    .facility-body p { color: var(--muted); font-size: 14px; }
+
+    /* 6. Membership */
+    .plans-head { text-align: center; display: flex; flex-direction: column; align-items: center; gap: 10px; }
+    .plans { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; width: 100%; margin-top: 48px; }
+    .plan { padding: 21px; display: flex; flex-direction: column; justify-content: space-between; gap: 28px; position: relative; }
+    .plan-price { font-family: 'Montserrat'; font-weight: 800; font-size: 36px; letter-spacing: -.72px; margin-top: 12px; }
+    .plan-price.accent { color: var(--accent); }
+    .plan ul { list-style: none; display: flex; flex-direction: column; gap: 12px; margin-top: 12px; }
+    .plan li { display: flex; gap: 8px; align-items: center; color: var(--muted); font-size: 14px; }
+    .plan .btn { margin-top: 32px; }
+    .plan-dashed { background: #1c1b1b; border-style: dashed; }
+    .plan-featured { border: 2px solid var(--accent); padding: 22px; }
+    .popular { position: absolute; top: -12px; right: 24px; background: var(--accent); padding: 4px 12px; border-radius: 9999px; font-size: 12px; font-weight: 600; letter-spacing: .6px; }
+
+    /* 7. Achievements */
+    .achievements { display: grid; grid-template-columns: repeat(4, 1fr); gap: 24px; margin-top: 40px; }
+    .achievement { padding: 21px; display: flex; flex-direction: column; gap: 8px; }
+    .achievement h3 { font-size: 20px; margin-top: 4px; }
+    .achievement h3.accent { color: var(--accent); }
+    .achievement p { color: var(--muted); font-size: 14px; }
+
+    /* 8. Schedule */
+    .schedule-card { margin-top: 32px; }
+    .sched-row { display: flex; justify-content: space-between; align-items: center; gap: 16px; flex-wrap: wrap; padding: 20px; border-top: 1px solid rgba(90,65,54,.6); }
+    .sched-row:first-child { border-top: none; }
+    .sched-row .day { font-family: 'Montserrat'; font-weight: 600; font-size: 20px; }
+    .sched-row .time { font-weight: 600; font-size: 14px; letter-spacing: .7px; }
+    .sched-row .time.accent { color: var(--accent); }
+    .sched-row .time.muted { color: var(--muted); }
+
+    /* 9. Location */
+    .location-grid { display: grid; grid-template-columns: repeat(12, 1fr); gap: 24px; margin-top: 40px; }
+    .location-info { grid-column: 1 / span 5; padding: 21px; display: flex; flex-direction: column; gap: 32px; }
+    .info-block { display: flex; gap: 12px; }
+    .info-block .icon { margin-top: 2px; }
+    .info-block h3 { font-size: 20px; margin-bottom: 6px; }
+    .info-block p { color: var(--muted); }
+    .info-block .note { color: var(--accent); font-size: 14px; margin-top: 4px; }
+    .info-list { display: flex; flex-direction: column; gap: 12px; font-size: 16px; }
+    .info-list div { display: flex; gap: 12px; align-items: center; }
+    .map { grid-column: 6 / span 7; min-height: 340px; }
+    .map > .ph { height: 100%; min-height: 340px; border-radius: 0; }
+    .map-link { display: inline-flex; gap: 8px; align-items: center; justify-content: center; width: 100%; padding: 14px 24px; background: var(--accent); border-radius: 8px; font-weight: 600; font-size: 14px; letter-spacing: .7px; text-transform: uppercase; }
+
+    /* 10. Final CTA + form */
+    .final { position: relative; overflow: hidden; background: var(--bg); padding: 56px 24px; text-align: center; }
+    .final > .ph { position: absolute; inset: 0; border-radius: 0; }
+    .final-overlay { position: absolute; inset: 0; background: rgba(14,14,14,.85); }
+    .final-inner { position: relative; max-width: 896px; margin: 0 auto; display: flex; flex-direction: column; align-items: center; gap: 16px; }
+    .final h2 { font-size: clamp(36px, 6vw, 56px); font-weight: 800; letter-spacing: -1.1px; line-height: 1.15; }
+    .final p { color: var(--muted); font-size: 18px; max-width: 672px; }
+    .final-ctas { display: flex; flex-wrap: wrap; gap: 16px; justify-content: center; padding-top: 16px; }
+    .enquiry { width: 100%; max-width: 560px; margin-top: 40px; padding: 28px; text-align: left; background: rgba(32,31,31,.92); }
+    .enquiry h3 { font-size: 20px; margin-bottom: 6px; }
+    .enquiry > p { color: var(--muted); font-size: 14px; margin-bottom: 20px; }
+    .field { display: flex; flex-direction: column; gap: 6px; margin-bottom: 16px; }
+    .field label { font-size: 12px; font-weight: 600; letter-spacing: .6px; text-transform: uppercase; color: var(--muted); }
+    .field input { background: var(--bg); border: 1px solid var(--border); border-radius: 8px; padding: 13px 14px; color: var(--text); font: inherit; font-size: 15px; outline: none; }
+    .field input:focus { border-color: var(--accent); }
+    .field.invalid input { border-color: var(--error); }
+    .field .err { color: var(--error); font-size: 12px; display: none; }
+    .field.invalid .err { display: block; }
+    .status { margin-top: 14px; font-size: 14px; min-height: 20px; text-align: center; }
+    .status.ok { color: #9be7a1; }
+    .status.bad { color: var(--error); }
+    .enquiry button[disabled] { opacity: .6; cursor: not-allowed; }
+
+    /* Footer */
+    .footer { background: var(--nav); border-top: 1px solid var(--border); padding: 56px 32px 24px; }
+    .footer-grid { max-width: 1280px; margin: 0 auto; display: grid; grid-template-columns: repeat(3, 1fr); gap: 40px; }
+    .footer h3 { font-size: 16px; margin-bottom: 14px; }
+    .footer p, .footer li { color: var(--muted); font-size: 14px; }
+    .footer ul { list-style: none; display: flex; flex-direction: column; gap: 10px; }
+    .footer ul a:hover { color: var(--accent); }
+    .hours li { display: flex; justify-content: space-between; gap: 12px; }
+    .footer-bottom { max-width: 1280px; margin: 40px auto 0; padding-top: 20px; border-top: 1px solid rgba(90,65,54,.6); display: flex; justify-content: space-between; align-items: center; gap: 16px; flex-wrap: wrap; color: var(--muted); font-size: 13px; }
+    .to-top { background: none; border: 1px solid var(--border); color: var(--muted); padding: 8px 14px; border-radius: 8px; cursor: pointer; display: inline-flex; gap: 6px; align-items: center; font-size: 12px; letter-spacing: .6px; text-transform: uppercase; }
+    .to-top:hover { color: var(--accent); border-color: var(--accent); }
+
+    /* Responsive */
+    @media (max-width: 1100px) {
+      .trainers { grid-template-columns: repeat(3, 1fr); }
+      .achievements { grid-template-columns: repeat(2, 1fr); }
+      .nav-links { gap: 18px; }
+      .nav-links a { font-size: 12px; }
+    }
+    @media (max-width: 960px) {
+      .nav-links, .nav-cta { display: none; }
+      .menu-toggle { display: block; }
+    }
+    @media (max-width: 900px) {
+      .about-media, .about-copy, .location-info, .map { grid-column: 1 / -1; }
+      .about-media { height: 360px; }
+      .facilities { grid-template-columns: repeat(2, 1fr); }
+      .plans { grid-template-columns: 1fr; max-width: 480px; margin-left: auto; margin-right: auto; }
+      .location-grid { grid-template-columns: 1fr; }
+      .footer-grid { grid-template-columns: 1fr; gap: 28px; }
+    }
+    @media (max-width: 640px) {
+      .section { padding: 40px 18px; }
+      .nav-inner { padding: 12px 18px; }
+      .brand-sub { display: none; }
+      .hero { min-height: auto; }
+      .hero-inner { padding: 48px 18px; }
+      .hero p { font-size: 16px; }
+      .stats { grid-template-columns: 1fr; gap: 12px; margin-top: 36px; }
+      .trainers, .facilities, .achievements { grid-template-columns: 1fr; }
+      .features { grid-template-columns: 1fr; }
+      .about-media { height: 280px; }
+      .enquiry { padding: 20px; }
+      .footer { padding: 40px 18px 20px; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- 1. STICKY NAVIGATION -->
+  <header class="nav" id="top">
+    <div class="nav-inner">
+      <a href="#top" class="brand">
+        <span class="logo">IC</span>
+        <span>
+          <span class="brand-name">IronCore Fitness Studio</span><br />
+          <span class="brand-sub">Anna Nagar, Chennai</span>
+        </span>
+      </a>
+      <nav class="nav-links" aria-label="Primary">
+        <a href="#top">Home</a>
+        <a href="#about">About</a>
+        <a href="#trainers">Trainers</a>
+        <a href="#facilities">Facilities</a>
+        <a href="#membership">Membership</a>
+        <a href="#achievements">Achievements</a>
+        <a href="#contact">Contact</a>
+      </nav>
+      <a href="#enquiry" class="btn btn-primary btn-sm nav-cta">Join now</a>
+      <button class="menu-toggle" id="menu-toggle" aria-label="Open menu" aria-expanded="false">
+        <span class="icon">menu</span>
+      </button>
+    </div>
+    <div class="mobile-menu" id="mobile-menu">
+      <a href="#top">Home</a>
+      <a href="#about">About</a>
+      <a href="#trainers">Trainers</a>
+      <a href="#facilities">Facilities</a>
+      <a href="#membership">Membership</a>
+      <a href="#achievements">Achievements</a>
+      <a href="#contact">Contact</a>
+      <a href="#enquiry">Join now</a>
+    </div>
+  </header>
+
+  <!-- 2. HERO -->
+  <section class="hero">
+    <div class="ph"><img src="https://images.unsplash.com/photo-1775993167571-cd1ff4cadada?w=1600&q=80&auto=format&fit=crop" alt="Modern gym with treadmills and LED lighting" /></div>
+    <div class="hero-overlay"></div>
+    <div class="hero-inner">
+      <div class="hero-copy">
+        <span class="pill"><span class="dot"></span> Anna Nagar, Chennai</span>
+        <h1>Build your strength.<span class="accent">Define your limits.</span></h1>
+        <p>Transform your body, strengthen your mind and achieve your fitness goals at IronCore Fitness Studio. Your journey to a stronger you starts here.</p>
+        <div class="hero-ctas">
+          <a href="#enquiry" class="btn btn-primary">Start your journey</a>
+          <a href="#membership" class="btn btn-outline">Explore memberships</a>
+        </div>
+      </div>
+      <div class="stats">
+        <div class="glass stat"><div class="stat-num">6,500 SQ FT</div><div class="stat-label">Fitness space</div></div>
+        <div class="glass stat"><div class="stat-num">40+</div><div class="stat-label">Cardio &amp; strength machines</div></div>
+        <div class="glass stat"><div class="stat-num">1,200+</div><div class="stat-label">Member transformations</div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3. ABOUT -->
+  <section class="section" id="about" style="background: var(--bg-2);">
+    <div class="container about-grid">
+      <div class="card about-media">
+        <div class="ph"><img src="https://images.unsplash.com/photo-1728486145245-d4cb0c9c3470?w=1400&q=80&auto=format&fit=crop" alt="Large modern gym floor with fitness machines" /></div>
+        <div class="glass about-badge">
+          <div><strong>6,500 SQ FT</strong><span>Fully Air-Conditioned Facility</span></div>
+          <span class="icon">verified</span>
+        </div>
+      </div>
+      <div class="about-copy">
+        <div class="eyebrow">About IronCore</div>
+        <h2>More than a gym. A stronger lifestyle.</h2>
+        <p class="lead">Welcome to IronCore Fitness Studio, a professional fitness destination designed to help individuals achieve their fitness goals through expert coaching, modern equipment and a motivating training environment.</p>
+        <div class="features">
+          <div class="feature"><span class="check">✓</span>6,500 sq ft fully air-conditioned fitness centre</div>
+          <div class="feature"><span class="check">✓</span>More than 40 cardio and strength machines</div>
+          <div class="feature"><span class="check">✓</span>Modern treadmills and ellipticals</div>
+          <div class="feature"><span class="check">✓</span>Cable stations</div>
+          <div class="feature"><span class="check">✓</span>Leg press machines</div>
+          <div class="feature"><span class="check">✓</span>Smith machine</div>
+          <div class="feature"><span class="check">✓</span>Free-weight zone</div>
+          <div class="feature"><span class="check">✓</span>Dumbbells ranging from 2 kg to 50 kg</div>
+          <div class="feature"><span class="check">✓</span>Olympic barbells</div>
+          <div class="feature"><span class="check">✓</span>Separate functional training and CrossFit area</div>
+          <div class="feature"><span class="check">✓</span>Dedicated studio for yoga, Zumba and HIIT classes</div>
+          <div class="feature"><span class="check">✓</span>Lockers and showers</div>
+          <div class="feature"><span class="check">✓</span>Steam room</div>
+          <div class="feature"><span class="check">✓</span>Juice bar</div>
+          <div class="feature"><span class="check">✓</span>Biometric entry system</div>
+          <div class="feature"><span class="check">✓</span>CCTV security</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. TRAINERS -->
+  <section class="section section-dark" id="trainers">
+    <div class="container">
+      <div class="narrow">
+        <div class="eyebrow">Expert coaching</div>
+        <h2>Train with the experts.</h2>
+        <p class="lead" style="margin-top: 10px;">Meet the professionals who guide your fitness journey.</p>
+      </div>
+      <div class="trainers">
+        <article class="card trainer">
+          <div class="trainer-img"><div class="ph"><img src="https://images.pexels.com/photos/6456323/pexels-photo-6456323.jpeg?cs=tinysrgb&dpr=1&w=800" alt="Karthik Raja, Head Coach" /></div><span class="exp">15 Years Exp</span></div>
+          <div class="trainer-body"><h3>Karthik Raja</h3><span class="role">Head Coach / Master Trainer</span><p class="speciality">Speciality: Strength Training, Bodybuilding</p></div>
+        </article>
+        <article class="card trainer">
+          <div class="trainer-img"><div class="ph"><img src="https://images.pexels.com/photos/6456303/pexels-photo-6456303.jpeg?cs=tinysrgb&dpr=1&w=800" alt="Priya Natarajan, Senior Trainer" /></div><span class="exp">9 Years Exp</span></div>
+          <div class="trainer-body"><h3>Priya Natarajan</h3><span class="role">Senior Trainer</span><p class="speciality">Speciality: Weight Loss, Zumba, Yoga</p></div>
+        </article>
+        <article class="card trainer">
+          <div class="trainer-img"><div class="ph"><img src="https://images.pexels.com/photos/6456294/pexels-photo-6456294.jpeg?cs=tinysrgb&dpr=1&w=800" alt="Arun Kumar, Trainer" /></div><span class="exp">6 Years Exp</span></div>
+          <div class="trainer-body"><h3>Arun Kumar</h3><span class="role">Trainer</span><p class="speciality">Speciality: CrossFit, Functional Training</p></div>
+        </article>
+        <article class="card trainer">
+          <div class="trainer-img"><div class="ph"><img src="https://images.pexels.com/photos/6456307/pexels-photo-6456307.jpeg?cs=tinysrgb&dpr=1&w=800" alt="Meena Subramanian, Trainer" /></div><span class="exp">7 Years Exp</span></div>
+          <div class="trainer-body"><h3>Meena Subramanian</h3><span class="role">Trainer</span><p class="speciality">Speciality: Women's Fitness, Prenatal and Postnatal</p></div>
+        </article>
+        <article class="card trainer">
+          <div class="trainer-img"><div class="ph"><img src="https://images.pexels.com/photos/6456334/pexels-photo-6456334.jpeg?cs=tinysrgb&dpr=1&w=800" alt="Divya Shankar, Nutritionist" /></div><span class="exp">5 Years Exp</span></div>
+          <div class="trainer-body"><h3>Divya Shankar</h3><span class="role">Nutritionist</span><p class="speciality">Speciality: Diet Planning, Sports Nutrition</p></div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- 5. FACILITIES -->
+  <section class="section" id="facilities" style="background: var(--bg-2);">
+    <div class="container">
+      <div class="facilities-head">
+        <div><div class="eyebrow">World-class zones</div><h2>Everything you need to get stronger.</h2></div>
+        <div class="facility-tags">
+          <span class="pill">6,500 sq ft AC</span>
+          <span class="pill">Biometric entry</span>
+          <span class="pill">CCTV security</span>
+        </div>
+      </div>
+      <div class="facilities">
+        <div class="card facility"><div class="ph"><img src="https://images.unsplash.com/photo-1771586791190-97ed536c54af?w=1000&q=80&auto=format&fit=crop" alt="Cardio zone with treadmills" /></div><div class="facility-body"><h3>Cardio Zone</h3><p>Treadmills, Ellipticals, Cardio equipment</p></div></div>
+        <div class="card facility"><div class="ph"><img src="https://images.unsplash.com/photo-1728486145245-d4cb0c9c3470?w=1000&q=80&auto=format&fit=crop" alt="Strength training zone" /></div><div class="facility-body"><h3>Strength Training Zone</h3><p>Cable stations, Leg press, Smith machine, Olympic barbells</p></div></div>
+        <div class="card facility"><div class="ph"><img src="https://images.unsplash.com/photo-1728486145245-d4cb0c9c3470?w=1000&q=80&auto=format&fit=crop&crop=entropy" alt="Free weight zone" /></div><div class="facility-body"><h3>Free Weight Zone</h3><p>Dumbbells from 2 kg to 50 kg, Professional weightlifting equipment</p></div></div>
+        <div class="card facility"><div class="ph"><img src="https://images.unsplash.com/photo-1517130038641-a774d04afb3c?w=1000&q=80&auto=format&fit=crop" alt="Functional training and CrossFit area" /></div><div class="facility-body"><h3>Functional Training &amp; CrossFit</h3><p>Dedicated functional training area, CrossFit workouts</p></div></div>
+        <div class="card facility"><div class="ph"><img src="https://images.unsplash.com/photo-1517130038641-a774d04afb3c?w=1000&q=80&auto=format&fit=crop&crop=faces" alt="Group fitness studio class" /></div><div class="facility-body"><h3>Group Fitness Studio</h3><p>Yoga, Zumba, HIIT classes</p></div></div>
+        <div class="card facility"><div class="ph"><img src="https://images.unsplash.com/photo-1728486145245-d4cb0c9c3470?w=1000&q=80&auto=format&fit=crop&crop=top" alt="Lockers, showers and recovery area" /></div><div class="facility-body"><h3>Recovery &amp; Convenience</h3><p>Lockers, Showers, Steam room, Juice bar</p></div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 6. MEMBERSHIP -->
+  <section class="section section-dark" id="membership">
+    <div class="container">
+      <div class="plans-head">
+        <div class="eyebrow">Membership plans</div>
+        <h2>Choose your fitness membership.</h2>
+        <p class="lead">Flexible membership plans designed for your fitness goals.</p>
+      </div>
+      <div class="plans">
+        <div class="card plan">
+          <div><h3>Monthly Membership</h3><div class="plan-price">₹1,800</div>
+            <ul><li><span class="check">✓</span>Gym floor access</li><li><span class="check">✓</span>Cardio zone access</li></ul></div>
+          <a href="#enquiry" class="btn btn-primary btn-block">Join now</a>
+        </div>
+        <div class="card plan">
+          <div><h3>Quarterly Membership</h3><div class="plan-price">₹4,800</div>
+            <ul><li><span class="check">✓</span>Gym floor access</li><li><span class="check">✓</span>Cardio zone access</li><li><span class="check">✓</span>1 diet consultation</li></ul></div>
+          <a href="#enquiry" class="btn btn-primary btn-block">Join now</a>
+        </div>
+        <div class="card plan">
+          <div><h3>Half-Yearly Membership</h3><div class="plan-price">₹8,500</div>
+            <ul><li><span class="check">✓</span>All quarterly plan benefits</li><li><span class="check">✓</span>Group fitness classes</li></ul></div>
+          <a href="#enquiry" class="btn btn-primary btn-block">Join now</a>
+        </div>
+        <div class="card plan">
+          <div><h3>Personal Training – Monthly</h3><div class="plan-price">₹6,500</div>
+            <ul><li><span class="check">✓</span>One-to-one coaching</li><li><span class="check">✓</span>12 training sessions per month</li></ul></div>
+          <a href="#enquiry" class="btn btn-primary btn-block">Join now</a>
+        </div>
+        <div class="card plan plan-featured">
+          <span class="popular">MOST POPULAR</span>
+          <div><h3>Annual Membership</h3><div class="plan-price accent">₹14,000</div>
+            <ul><li><span class="check">✓</span>All half-yearly plan benefits</li><li><span class="check">✓</span>4 personal training sessions</li></ul></div>
+          <a href="#enquiry" class="btn btn-primary btn-block">Join now</a>
+        </div>
+        <div class="card plan plan-dashed">
+          <div><span class="eyebrow">One-time fee</span><h3>Admission Fee – One Time</h3><div class="plan-price">₹500</div>
+            <ul><li><span class="check">✓</span>Registration</li><li><span class="check">✓</span>Body assessment</li></ul></div>
+          <a href="#enquiry" class="btn btn-primary btn-block">Join now</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 7. ACHIEVEMENTS -->
+  <section class="section" id="achievements" style="background: var(--bg-2);">
+    <div class="container">
+      <div class="narrow">
+        <div class="eyebrow">Recognition &amp; legacy</div>
+        <h2>Proven results. Recognized excellence.</h2>
+      </div>
+      <div class="achievements">
+        <div class="card achievement"><span class="icon" style="font-size:36px">emoji_events</span><h3>Best Fitness Centre – North Chennai</h3><p>Voted Best Fitness Centre in North Chennai in 2023.</p></div>
+        <div class="card achievement"><span class="icon" style="font-size:36px">military_tech</span><h3>State-Level Champions</h3><p>Head Coach Karthik Raja has trained 3 state-level bodybuilding medalists.</p></div>
+        <div class="card achievement"><span class="icon" style="font-size:36px">trending_up</span><h3 class="accent">1,200+ Transformations</h3><p>More than 1,200 members transformed through the 90-Day Challenge program.</p></div>
+        <div class="card achievement"><span class="icon" style="font-size:36px">verified_user</span><h3>ISO 9001:2015 Certified</h3><p>Certified for quality management.</p></div>
+        <div class="card achievement"><span class="icon" style="font-size:36px">fitness_center</span><h3>Chennai Strength Classic 2024</h3><p>IronCore Fitness Studio hosted the Chennai Strength Classic powerlifting meet in 2024.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 8. WORKING HOURS -->
+  <section class="section section-dark">
+    <div class="narrow" style="margin: 0 auto;">
+      <div style="text-align:center;"><div class="eyebrow">Weekly schedule</div><h2>We are ready when you are.</h2></div>
+      <div class="card schedule-card">
+        <div class="sched-row"><span class="day">Monday – Friday</span><span class="time accent">5:00 AM – 10:30 PM</span></div>
+        <div class="sched-row"><span class="day">Saturday</span><span class="time">6:00 AM – 8:00 PM</span></div>
+        <div class="sched-row"><span class="day">Sunday</span><span class="time">6:00 AM – 12:00 PM</span></div>
+        <div class="sched-row"><span class="day">Public Holidays</span><span class="time muted">7:00 AM – 11:00 AM</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 9. LOCATION AND CONTACT -->
+  <section class="section" id="contact" style="background: var(--bg-2);">
+    <div class="container">
+      <div class="eyebrow">Visit us</div>
+      <h2>Find your way to IronCore.</h2>
+      <div class="location-grid">
+        <div class="card location-info">
+          <div class="info-block">
+            <span class="icon">location_on</span>
+            <div>
+              <h3>Address</h3>
+              <p>IronCore Fitness Studio, 24, Lake View Road, Anna Nagar, Chennai, Tamil Nadu – 600040, India.</p>
+              <p class="note">Near the main bus stop.</p>
+            </div>
+          </div>
+          <div class="info-list">
+            <div><span class="icon" style="font-size:20px">local_parking</span>Free parking available for 30 cars</div>
+            <div><span class="icon" style="font-size:20px">two_wheeler</span>Free parking available for 60 two-wheelers</div>
+          </div>
+          <a class="map-link" href="https://www.google.com/maps/search/?api=1&query=IronCore+Fitness+Studio+Anna+Nagar+Chennai" target="_blank" rel="noopener">
+            <span class="icon" style="font-size:18px; color: var(--text)">directions</span>&nbsp;Get directions
+          </a>
+        </div>
+        <div class="card map">
+          <div class="ph"><iframe src="https://www.google.com/maps?q=IronCore+Fitness+Studio+Anna+Nagar+Chennai&amp;output=embed" style="position:absolute;inset:0;width:100%;height:100%;border:0" loading="lazy" referrerpolicy="no-referrer-when-downgrade" title="Map to IronCore Fitness Studio"></iframe></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 10. FINAL CALL-TO-ACTION + ENQUIRY FORM -->
+  <section class="final" id="enquiry">
+    <div class="ph"><img src="https://images.unsplash.com/photo-1775993167571-cd1ff4cadada?w=1600&q=80&auto=format&fit=crop" alt="" /></div>
+    <div class="final-overlay"></div>
+    <div class="final-inner">
+      <h2>Your strongest version starts today.</h2>
+      <p>Stop waiting for the perfect time. Take the first step towards a stronger, healthier and more confident you.</p>
+      <div class="final-ctas">
+        <a href="#enquiry-form" class="btn btn-primary">Join IronCore</a>
+        <a href="#membership" class="btn btn-outline">View membership plans</a>
+      </div>
+
+      <form class="card enquiry" id="enquiry-form" novalidate>
+        <h3>Book your free visit</h3>
+        <p>Leave your details and our team will get in touch.</p>
+        <div class="field" id="field-name">
+          <label for="name">Name</label>
+          <input id="name" name="name" type="text" autocomplete="name" placeholder="Your full name" />
+          <span class="err">Please enter your name.</span>
+        </div>
+        <div class="field" id="field-email">
+          <label for="email">Email</label>
+          <input id="email" name="email" type="email" autocomplete="email" placeholder="you@example.com" />
+          <span class="err">Please enter a valid email address.</span>
+        </div>
+        <div class="field" id="field-phone">
+          <label for="phone">Phone</label>
+          <input id="phone" name="phone" type="tel" autocomplete="tel" placeholder="+91 98765 43210" />
+          <span class="err">Please enter a valid phone number.</span>
+        </div>
+        <button type="submit" class="btn btn-primary btn-block" id="submit-btn">Submit</button>
+        <div class="status" id="status" role="status" aria-live="polite"></div>
+      </form>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="footer-grid">
+      <div>
+        <h3>IronCore Fitness Studio</h3>
+        <p>Building stronger bodies and healthier lifestyles through professional coaching, modern fitness facilities and dedicated support.</p>
+      </div>
+      <div>
+        <h3>Quick Links</h3>
+        <ul>
+          <li><a href="#about">About</a></li>
+          <li><a href="#trainers">Trainers</a></li>
+          <li><a href="#facilities">Facilities</a></li>
+          <li><a href="#membership">Membership</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>Working Hours</h3>
+        <ul class="hours">
+          <li><span>Monday – Friday</span><span>5:00 AM – 10:30 PM</span></li>
+          <li><span>Saturday</span><span>6:00 AM – 8:00 PM</span></li>
+          <li><span>Sunday</span><span>6:00 AM – 12:00 PM</span></li>
+          <li><span>Public Holidays</span><span>7:00 AM – 11:00 AM</span></li>
+        </ul>
+        <p style="margin-top: 14px;">24, Lake View Road, Anna Nagar, Chennai, Tamil Nadu 600040</p>
+        <p>Free parking for 30 cars and 60 two-wheelers.</p>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 IronCore Fitness Studio. All Rights Reserved.</span>
+      <button class="to-top" id="to-top"><span class="icon" style="font-size:16px">arrow_upward</span>Back to Top</button>
+    </div>
+  </footer>
+
+  <script>
+    // Deployed Google Apps Script web app URL
+    const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbwqjZ2FS54RoEeqCY1nnSoVN_J-fg1VdsVMiiEk7NIaMz9xPDaZ477hKAkbqMOz1WoV/exec";
+
+    /* ---------- Mobile menu ---------- */
+    const menuToggle = document.getElementById("menu-toggle");
+    const mobileMenu = document.getElementById("mobile-menu");
+    menuToggle.addEventListener("click", () => {
+      const open = mobileMenu.classList.toggle("open");
+      menuToggle.setAttribute("aria-expanded", String(open));
+    });
+    mobileMenu.querySelectorAll("a").forEach(link => {
+      link.addEventListener("click", () => {
+        mobileMenu.classList.remove("open");
+        menuToggle.setAttribute("aria-expanded", "false");
+      });
+    });
+
+    /* ---------- Back to top ---------- */
+    document.getElementById("to-top").addEventListener("click", () => {
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    });
+
+    /* ---------- Enquiry form ---------- */
+    const form = document.getElementById("enquiry-form");
+    const nameInput = document.getElementById("name");
+    const emailInput = document.getElementById("email");
+    const phoneInput = document.getElementById("phone");
+    const submitBtn = document.getElementById("submit-btn");
+    const statusEl = document.getElementById("status");
+
+    function setInvalid(fieldId, invalid) {
+      document.getElementById(fieldId).classList.toggle("invalid", invalid);
+    }
+
+    function validate() {
+      const name = nameInput.value.trim();
+      const email = emailInput.value.trim();
+      const phone = phoneInput.value.trim();
+      const nameOk = name.length > 0;
+      const emailOk = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
+      const phoneOk = /^\+?[0-9\s-]{7,15}$/.test(phone);
+      setInvalid("field-name", !nameOk);
+      setInvalid("field-email", !emailOk);
+      setInvalid("field-phone", !phoneOk);
+      return nameOk && emailOk && phoneOk;
+    }
+
+    function showSuccess() {
+      statusEl.className = "status ok";
+      statusEl.textContent = "Thank you! We've received your details and will contact you soon.";
+      form.reset();
+      submitBtn.disabled = false;
+      submitBtn.textContent = "Submit";
+    }
+
+    function showError() {
+      statusEl.className = "status bad";
+      statusEl.textContent = "Something went wrong. Please check your connection and try again.";
+      submitBtn.disabled = false;
+      submitBtn.textContent = "Submit";
+    }
+
+    form.addEventListener("submit", function (event) {
+      event.preventDefault();
+      if (!validate()) return;
+
+      submitBtn.disabled = true;
+      submitBtn.textContent = "Sending...";
+      statusEl.textContent = "";
+
+      const url = SCRIPT_URL + "?" + new URLSearchParams({
+        name: nameInput.value.trim(),
+        email: emailInput.value.trim(),
+        phone: phoneInput.value.trim()
+      });
+
+      fetch(url, { method: "GET", mode: "no-cors" })
+        .then(() => showSuccess())
+        .catch(() => showError());
+    });
+  </script>
+</body>
+</html>
